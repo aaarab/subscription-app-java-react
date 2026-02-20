@@ -1,0 +1,25 @@
+logging:
+  level:
+    ROOT: INFO
+    com.devoteam.kata: DEBUG # Show business logic logs
+    org.hibernate.SQL: DEBUG # See the SQL being generated
+
+spring:
+  devtools:
+    restart:
+      enabled: true
+  datasource:
+    url: jdbc:postgresql://localhost:5432/app_db
+    username: app_user
+    password: secret
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+  liquibase:
+    enabled: true
+    change-log: classpath:config/liquibase/master.xml
+
+application:
+  problem-base-url: https://www.devoteam.tech/problem

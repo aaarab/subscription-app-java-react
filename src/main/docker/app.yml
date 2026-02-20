@@ -1,0 +1,28 @@
+name: kata
+services:
+#  app:
+#    image: app
+#    environment:
+#      - "SPRING_PROFILES_ACTIVE=${APP_PROFILE:-dev}"
+#      - "SPRING_DATASOURCE_URL=${DB_URL:-jdbc:postgresql://postgresql:5432/app_db}"
+#      - "SPRING_DATASOURCE_USERNAME=${DB_USER:-app_user}"
+#      - "SPRING_DATASOURCE_PASSWORD=${DB_PASSWORD:-secret}"
+#      - "MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE=health"
+#    ports:
+#      - 127.0.0.1:8080:8080
+#    healthcheck:
+#      test: ["CMD", "curl", "-f", "http://localhost:8080/management/health"]
+#      interval: 5s
+#      timeout: 5s
+#      retries: 40
+#    depends_on:
+#      postgresql:
+#        condition: service_healthy
+
+  postgresql:
+    extends:
+      file: ./postgresql.yml
+      service: postgresql
+
+volumes:
+  app_pg_data:

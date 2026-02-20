@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: kata
+  profiles:
+    active: dev
