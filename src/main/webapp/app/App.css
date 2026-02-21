@@ -7,3 +7,9 @@ html,
     height: 100%;
     width: 100%;
 }
+
+.p-menuitem-link.p-highlight .p-menuitem-text,
+.p-menuitem-link.p-highlight .p-menuitem-icon {
+    color: #007ad9 !important; /* Carrefour Blue or your theme primary */
+    font-weight: bold;
+}

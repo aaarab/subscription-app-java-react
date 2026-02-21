@@ -1,0 +1,35 @@
+logging:
+  level:
+    ROOT: INFO
+    com.devoteam.kata: DEBUG # Show business logic logs
+    org.hibernate.SQL: DEBUG # See the SQL being generated
+
+spring:
+  devtools:
+    restart:
+      enabled: true
+  datasource:
+    url: jdbc:postgresql://localhost:5432/app_db
+    username: app_user
+    password: secret
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+  liquibase:
+    enabled: false
+    change-log: classpath:config/liquibase/master.xml
+
+application:
+  problem-base-url: https://www.devoteam.tech/problem
+
+cache:
+  ehcache:
+    max-entries: 3600
+    time-to-live-seconds: 100
+rate:
+  limit:
+    capacity: 50
+    refill-tokens: 50
+    refill-duration-minutes: 1

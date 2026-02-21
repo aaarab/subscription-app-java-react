@@ -23,3 +23,13 @@ spring:
 
 application:
   problem-base-url: https://www.devoteam.tech/problem
+
+cache:
+  ehcache:
+    max-entries: 3600
+    time-to-live-seconds: 100
+rate:
+  limit:
+    capacity: 50
+    refill-tokens: 50
+    refill-duration-minutes: 1

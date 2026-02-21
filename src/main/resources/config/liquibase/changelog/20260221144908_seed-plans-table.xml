@@ -1,0 +1,46 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="20260221144908_seed-plans-table" author="Aarab Ayoub">
+        <insert tableName="plans">
+            <column name="code" value="550e8400-e29b-41d4-a716-446655440000"/>
+            <column name="name" value="Monthly Starter"/>
+            <column name="type" value="MONTHLY"/>
+            <column name="price" value="9.99"/>
+            <column name="currency" value="EUR"/>
+            <column name="created_by" value="system"/>
+            <column name="created_date" valueDate="now()"/>
+        </insert>
+        <insert tableName="plan_features"><column name="plan_code" value="550e8400-e29b-41d4-a716-446655440000"/><column name="feature" value="Access to all basic grocery items"/></insert>
+        <insert tableName="plan_features"><column name="plan_code" value="550e8400-e29b-41d4-a716-446655440000"/><column name="feature" value="Standard home delivery (3-5 days)"/></insert>
+        <insert tableName="plan_features"><column name="plan_code" value="550e8400-e29b-41d4-a716-446655440000"/><column name="feature" value="Digital receipts and expense tracking"/></insert>
+        <insert tableName="plan_features"><column name="plan_code" value="550e8400-e29b-41d4-a716-446655440000"/><column name="feature" value="Email support within 48 hours"/></insert>
+
+        <insert tableName="plans">
+            <column name="code" value="6ba7b810-9dad-11d1-80b4-00c04fd430c8"/>
+            <column name="name" value="Quarterly Advantage"/>
+            <column name="type" value="QUARTERLY"/>
+            <column name="price" value="24.99"/>
+            <column name="currency" value="EUR"/>
+            <column name="created_by" value="system"/>
+            <column name="created_date" valueDate="now()"/>
+        </insert>
+        <insert tableName="plan_features"><column name="plan_code" value="6ba7b810-9dad-11d1-80b4-00c04fd430c8"/><column name="feature" value="5% fixed discount on Carrefour brands"/></insert>
+        <insert tableName="plan_features"><column name="plan_code" value="6ba7b810-9dad-11d1-80b4-00c04fd430c8"/><column name="feature" value="Priority Click &amp; Collect slots"/></insert>
+        <insert tableName="plan_features"><column name="plan_code" value="6ba7b810-9dad-11d1-80b4-00c04fd430c8"/><column name="feature" value="Fast home delivery (1-2 days)"/></insert>
+        <insert tableName="plan_features"><column name="plan_code" value="6ba7b810-9dad-11d1-80b4-00c04fd430c8"/><column name="feature" value="Priority Live Chat support"/></insert>
+
+        <insert tableName="plans">
+            <column name="code" value="f47ac10b-58cc-4372-a567-0e02b2c3d479"/>
+            <column name="name" value="Annual Elite"/>
+            <column name="type" value="ANNUAL"/>
+            <column name="price" value="89.99"/>
+            <column name="currency" value="EUR"/>
+            <column name="created_by" value="system"/>
+            <column name="created_date" valueDate="now()"/>
+        </insert>
+        <insert tableName="plan_features"><column name="plan_code" value="f47ac10b-58cc-4372-a567-0e02b2c3d479"/><column name="feature" value="15% discount on all purchases"/></insert>
+        <insert tableName="plan_features"><column name="plan_code" value="f47ac10b-58cc-4372-a567-0e02b2c3d479"/><column name="feature" value="Free Unlimited Same-Day Delivery"/></insert>
+        <insert tableName="plan_features"><column name="plan_code" value="f47ac10b-58cc-4372-a567-0e02b2c3d479"/><column name="feature" value="Exclusive access to Premium Wine Club"/></insert>
+        <insert tableName="plan_features"><column name="plan_code" value="f47ac10b-58cc-4372-a567-0e02b2c3d479"/><column name="feature" value="24/7 Dedicated Concierge Support"/></insert>
+    </changeSet>
+</databaseChangeLog>
