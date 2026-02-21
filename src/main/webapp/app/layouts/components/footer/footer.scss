@@ -1,0 +1,8 @@
+.footer {
+  background-color: var(--surface-f) !important; // Uses PrimeReact theme color
+  color: var(--text-color);
+  
+  p {
+    font-size: 0.9rem;
+  }
+}
