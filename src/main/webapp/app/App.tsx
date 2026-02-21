@@ -6,10 +6,12 @@ import { AuthProvider } from "./shared/auth/auth-context";
 import { NotificationProvider } from "./shared/auth/notification-context";
 import { ConfirmationProvider } from "./shared/auth/confirmation-context";
 import "./App.css";
+import AxiosInterceptorManager from "./shared/auth/axios-interceptor-manager";
 
 function App() {
     return (
         <AuthProvider>
+            <AxiosInterceptorManager />
             <NotificationProvider>
                 <ConfirmationProvider>
                     <BrowserRouter>

@@ -11,6 +11,7 @@ import { AUTHORITIES } from "app/config/constants";
 import ErrorBoundary from "app/layouts/error/error-boundary";
 import { ProgressSpinner } from "primereact/progressspinner";
 import PrivateRoute from "app/shared/auth/private-route";
+import Pricing from "./modules/pricing/pricing";
 
 const LoadingFallback = (
     <div className="flex justify-content-center align-items-center min-h-screen">
@@ -33,6 +34,7 @@ const AppRoutes = () => {
                         <Route index element={<Home />} />
                         <Route path="logout" element={<Logout />} />
                         <Route path="sign-in" element={<LoginRedirect />} />
+                        <Route path="pricing" element={<Pricing />} />
 
                         {/* Entities Routes with User Guard */}
                         <Route

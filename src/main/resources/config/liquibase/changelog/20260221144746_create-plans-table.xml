@@ -1,0 +1,39 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet author="Aarab Ayoub (generated)" id="1771685274016-1">
+        <createTable tableName="plan_features">
+            <column name="plan_code" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="feature" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="Aarab Ayoub (generated)" id="1771685274016-2">
+        <createTable tableName="plans">
+            <column name="code" type="VARCHAR(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="plansPK"/>
+            </column>
+            <column name="created_by" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_date" type="TIMESTAMP(6) WITH TIME ZONE"/>
+            <column name="last_modified_by" type="VARCHAR(50)"/>
+            <column name="last_modified_date" type="TIMESTAMP(6) WITH TIME ZONE"/>
+            <column name="currency" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="price" type="numeric(21, 2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="type" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="Aarab Ayoub (generated)" id="1771685274016-3">
+        <addForeignKeyConstraint baseColumnNames="plan_code" baseTableName="plan_features" constraintName="FKcb2xhj3hcj2uuh6khn349oued" deferrable="false" initiallyDeferred="false" referencedColumnNames="code" referencedTableName="plans" validate="true"/>
+    </changeSet>
+</databaseChangeLog>

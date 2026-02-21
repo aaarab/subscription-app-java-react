@@ -3,6 +3,9 @@ import { Menubar } from "primereact/menubar";
 import { ProgressBar } from "primereact/progressbar"; // Alternative to LoadingBar
 import { Brand } from "./header-components";
 import { AccountMenu, EntitiesMenu } from "../menus";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import type { MenuItem, MenuItemOptions } from "primereact/menuitem";
+import { classNames } from "primereact/utils";
 
 export interface IHeaderProps {
     isAuthenticated: boolean;
@@ -10,6 +13,9 @@ export interface IHeaderProps {
 }
 
 const Header = (props: IHeaderProps) => {
+    const location = useLocation();
+    const isPricingActive = location.pathname === "/pricing";
+
     const start = <Brand />;
 
     // We wrap our menu components to fit into the PrimeReact 'end' slot
@@ -20,16 +26,35 @@ const Header = (props: IHeaderProps) => {
         </div>
     );
 
+    const menuModel = [
+        !props.isAuthenticated && {
+            label: "Pricing",
+            icon: "pi pi-tag",
+            template: (item: MenuItem, options: MenuItemOptions) => {
+                return (
+                    <Link
+                        to="/pricing"
+                        className={classNames(options.className, { "p-highlight": isPricingActive })}
+                        onClick={options.onClick}
+                        data-cy="pricing-nav-link"
+                    >
+                        <span className={`${options.iconClassName} mr-2`}></span>
+                        <span className={options.labelClassName}>{item.label}</span>
+                    </Link>
+                );
+            },
+        },
+        props.isAuthenticated && {
+            template: <EntitiesMenu />,
+        },
+    ].filter(Boolean) as any;
+
     return (
         <div id="app-header">
             <ProgressBar mode="indeterminate" style={{ height: "3px", display: "none" }} className="loading-bar" />
 
             <div className="card">
-                <Menubar
-                    start={start}
-                    end={end}
-                    model={[props.isAuthenticated && { template: <EntitiesMenu /> }].filter(Boolean) as any}
-                />
+                <Menubar start={start} end={end} model={menuModel} />
             </div>
         </div>
     );
