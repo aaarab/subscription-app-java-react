@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState, useMemo, useCallback, type ReactNode } from "react";
+import React, { createContext, useContext, useState, useEffect, useMemo, useCallback, type ReactNode } from "react";
+import { AccountService, type IAccount } from "app/shared/service/account.service";
 
 interface AuthContextType {
     isAuthenticated: boolean;
@@ -10,24 +11,47 @@ interface AuthContextType {
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
+const accountService = new AccountService();
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
-    const [account, setAccount] = useState<any>(null);
-    const [loading, setLoading] = useState<boolean>(false);
+    const [account, setAccount] = useState<IAccount | null>(null);
+    const [loading, setLoading] = useState<boolean>(true);
     const [logoutUrl, setLogoutUrl] = useState<string | null>(null);
 
-    // TODO: Integrate AccountService to replace mock state with real server data.
     const fetchAccount = useCallback(async () => {
-        console.log("fetchAccount called (Mock Mode)");
+        try {
+            const data: IAccount = await accountService.getAccount();
+
+            if (data) {
+                setAccount(data);
+                setIsAuthenticated(true);
+            } else {
+                setAccount(null);
+                setIsAuthenticated(false);
+            }
+        } catch (error) {
+            setAccount(null);
+            setIsAuthenticated(false);
+        } finally {
+            setLoading(false);
+        }
     }, []);
 
     const logout = useCallback(async () => {
-        setAccount({});
-        setIsAuthenticated(false);
-        setLogoutUrl("/");
-        console.log("User logged out (Mock Mode)");
+        try {
+            const response = await accountService.logout();
+            setLogoutUrl(response.logoutUrl);
+            setAccount(null);
+            setIsAuthenticated(false);
+        } catch (error) {
+            console.error("Logout failed:", error);
+        }
     }, []);
+
+    useEffect(() => {
+        fetchAccount();
+    }, [fetchAccount]);
 
     const value = useMemo(
         () => ({

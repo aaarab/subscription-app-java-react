@@ -1,5 +1,5 @@
-import type { RegisterForm } from "./register";
 import axios from "axios";
+import type { RegisterForm } from "./register-form.service";
 
 export class RegisterService {
     private readonly serverApiUrl = "api/register";

@@ -19,8 +19,8 @@ public class RateLimitingFilter implements Filter {
     private final Bucket bucket;
 
     public RateLimitingFilter(
-        @Value("${rate.limit.capacity:50}") long capacity,
-        @Value("${rate.limit.refill-tokens:50}") long refillTokens,
+        @Value("${rate.limit.capacity:60}") long capacity,
+        @Value("${rate.limit.refill-tokens:60}") long refillTokens,
         @Value("${rate.limit.refill-duration-minutes:1}") long refillDurationMinutes
     ) {
         Bandwidth limit = Bandwidth.builder()

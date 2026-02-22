@@ -1,5 +1,6 @@
 import React from "react";
 import { Navigate, type PathRouteProps, useLocation } from "react-router-dom";
+import { ProgressSpinner } from "primereact/progressspinner";
 
 import { useAuth } from "app/shared/auth/auth-context";
 import ErrorBoundary from "app/layouts/error/error-boundary";
@@ -19,7 +20,11 @@ export const PrivateRoute = ({ children, hasAnyAuthorities = [], ...rest }: IOwn
     }
 
     if (loading) {
-        return <div></div>;
+        return (
+            <div className="flex justify-content-center align-items-center min-h-screen">
+                <ProgressSpinner />
+            </div>
+        );
     }
 
     if (isAuthenticated) {
@@ -33,7 +38,6 @@ export const PrivateRoute = ({ children, hasAnyAuthorities = [], ...rest }: IOwn
             </div>
         );
     }
-
     return (
         <Navigate
             to={{

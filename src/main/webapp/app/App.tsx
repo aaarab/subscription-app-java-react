@@ -10,11 +10,11 @@ import AxiosInterceptorManager from "./shared/auth/axios-interceptor-manager";
 
 function App() {
     return (
-        <AuthProvider>
-            <AxiosInterceptorManager />
-            <NotificationProvider>
-                <ConfirmationProvider>
-                    <BrowserRouter>
+        <BrowserRouter>
+            <AuthProvider>
+                <AxiosInterceptorManager />
+                <NotificationProvider>
+                    <ConfirmationProvider>
                         <ErrorBoundary>
                             <Routes>
                                 <Route element={<Layout />}>
@@ -22,10 +22,10 @@ function App() {
                                 </Route>
                             </Routes>
                         </ErrorBoundary>
-                    </BrowserRouter>
-                </ConfirmationProvider>
-            </NotificationProvider>
-        </AuthProvider>
+                    </ConfirmationProvider>
+                </NotificationProvider>
+            </AuthProvider>
+        </BrowserRouter>
     );
 }
 

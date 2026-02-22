@@ -55,7 +55,7 @@ keycloak:
 application:
   problem-base-url: https://www.devoteam.tech/problem
   redis:
-    registration-ttl: 12
+    registration-ttl: PT12H
 
 cache:
   ehcache:
@@ -63,6 +63,6 @@ cache:
     time-to-live-seconds: 100
 rate:
   limit:
-    capacity: 50
-    refill-tokens: 50
+    capacity: 200
+    refill-tokens: 200
     refill-duration-minutes: 1

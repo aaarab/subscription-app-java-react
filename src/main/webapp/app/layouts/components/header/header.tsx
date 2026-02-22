@@ -49,7 +49,12 @@ const Header = (props: IHeaderProps) => {
             icon: "pi pi-user-plus",
             template: (item: MenuItem, options: MenuItemOptions) => {
                 return (
-                    <Link to="/register" onClick={options.onClick} data-cy="register-nav-link">
+                    <Link
+                        to="/register"
+                        className={options.className}
+                        onClick={options.onClick}
+                        data-cy="register-nav-link"
+                    >
                         <span className={`${options.iconClassName} mr-2`}></span>
                         <span className={options.labelClassName}>{item.label}</span>
                     </Link>
