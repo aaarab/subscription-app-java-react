@@ -6,4 +6,6 @@
   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.24.xsd">
     <include file="config/liquibase/changelog/20260221144746_create-plans-table.xml" relativeToChangelogFile="false" />
     <include file="config/liquibase/changelog/20260221144908_seed-plans-table.xml" relativeToChangelogFile="false" />
+    <include file="config/liquibase/changelog/20260222004337_create-authorities-table.xml" relativeToChangelogFile="false" />
+    <include file="config/liquibase/changelog/20260222011816_create-users-table.xml" relativeToChangelogFile="false" />
 </databaseChangeLog>
