@@ -5,6 +5,7 @@ import com.carrefour.kata.service.dto.PlanDTO;
 import com.carrefour.kata.service.mapper.PlanMapper;
 import com.carrefour.kata.web.rest.errors.EntityNotFoundException;
 import java.util.List;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,11 +21,13 @@ public class PlanService {
     }
 
     @Transactional(readOnly = true)
+    @Cacheable(cacheNames = "plans", key = "'all'")
     public List<PlanDTO> findAll() {
         return planMapper.toDto(planRepository.findAll());
     }
 
     @Transactional(readOnly = true)
+    @Cacheable(cacheNames = "plans", key = "#code")
     public PlanDTO findOne(String code) {
         return planRepository
             .findById(code)

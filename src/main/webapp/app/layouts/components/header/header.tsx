@@ -3,7 +3,7 @@ import { Menubar } from "primereact/menubar";
 import { ProgressBar } from "primereact/progressbar"; // Alternative to LoadingBar
 import { Brand } from "./header-components";
 import { AccountMenu, EntitiesMenu } from "../menus";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import type { MenuItem, MenuItemOptions } from "primereact/menuitem";
 import { classNames } from "primereact/utils";
 
@@ -38,6 +38,18 @@ const Header = (props: IHeaderProps) => {
                         onClick={options.onClick}
                         data-cy="pricing-nav-link"
                     >
+                        <span className={`${options.iconClassName} mr-2`}></span>
+                        <span className={options.labelClassName}>{item.label}</span>
+                    </Link>
+                );
+            },
+        },
+        !props.isAuthenticated && {
+            label: "Register",
+            icon: "pi pi-user-plus",
+            template: (item: MenuItem, options: MenuItemOptions) => {
+                return (
+                    <Link to="/register" onClick={options.onClick} data-cy="register-nav-link">
                         <span className={`${options.iconClassName} mr-2`}></span>
                         <span className={options.labelClassName}>{item.label}</span>
                     </Link>

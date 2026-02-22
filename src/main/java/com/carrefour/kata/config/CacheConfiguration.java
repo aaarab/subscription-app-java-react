@@ -1,5 +1,9 @@
 package com.carrefour.kata.config;
 
+import com.carrefour.kata.domain.Authority;
+import com.carrefour.kata.domain.Plan;
+import com.carrefour.kata.domain.User;
+import com.carrefour.kata.repository.UserRepository;
 import java.time.Duration;
 import org.ehcache.config.builders.*;
 import org.ehcache.jsr107.Eh107Configuration;
@@ -40,7 +44,15 @@ public class CacheConfiguration {
     @Bean
     public JCacheManagerCustomizer cacheManagerCustomizer() {
         return cm -> {
-            createCache(cm, com.carrefour.kata.domain.Plan.class.getName());
+            createCache(cm, Plan.class.getName());
+            createCache(cm, Plan.class.getName() + ".features");
+            createCache(cm, "plans");
+            createCache(cm, UserRepository.USERS_BY_LOGIN_CACHE);
+            createCache(cm, UserRepository.USERS_BY_EMAIL_CACHE);
+            createCache(cm, "usersByLoginSimple");
+            createCache(cm, User.class.getName());
+            createCache(cm, Authority.class.getName());
+            createCache(cm, User.class.getName() + ".authorities");
         };
     }
 

@@ -10,7 +10,6 @@ import java.util.UUID;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
 
-// TODO:
 @Entity
 @Table(name = "plans")
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
@@ -43,6 +42,7 @@ public class Plan extends AbstractAuditingEntity<String> implements Serializable
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "plan_features", joinColumns = @JoinColumn(name = "plan_code"))
     @Column(name = "feature")
+    @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
     private List<String> features = new ArrayList<>();
 
     @Override

@@ -21,6 +21,37 @@ spring:
     enabled: false
     change-log: classpath:config/liquibase/master.xml
 
+  # Security / Keycloak Configuration
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${keycloak.server-url}/realms/${keycloak.realm}
+      client:
+        provider:
+          oidc:
+            issuer-uri: ${keycloak.server-url}/realms/${keycloak.realm}
+            user-name-attribute: preferred_username
+        registration:
+          oidc:
+            client-id: ${keycloak.action.client-id}
+            # No secret needed for public client kata-client
+            scope: openid,profile,email,offline_access
+            authorization-grant-type: authorization_code
+            redirect-uri: ${keycloak.action.redirect-uri}
+keycloak:
+  server-url: http://localhost:9080
+  realm: kata
+  admin:
+    # Used for backend-to-keycloak API calls
+    client-id: kata-service-account
+    client-secret: STATIC_ADMIN_SERVICE_SECRET
+  action:
+    # Used for browser-based user login
+    client-id: kata-client
+    redirect-uri: http://localhost:8080/login/oauth2/code/oidc
+
+
 application:
   problem-base-url: https://www.devoteam.tech/problem
 
