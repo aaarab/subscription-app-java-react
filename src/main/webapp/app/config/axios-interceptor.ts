@@ -11,7 +11,7 @@ const setupAxiosInterceptors = (onUnauthenticated: () => void) => {
     const onResponseSuccess = (response: AxiosResponse) => response;
     const onResponseError = (err: AxiosError) => {
         const status = err.status || (err.response ? err.response.status : 0);
-        if (status === 401 || status === 403) {
+        if (status === 401 || status === 403 || status === 302) {
             onUnauthenticated();
         }
         return Promise.reject(err);

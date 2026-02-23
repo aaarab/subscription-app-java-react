@@ -1,14 +1,18 @@
 package com.carrefour.kata.service;
 
 import com.carrefour.kata.domain.Authority;
+import com.carrefour.kata.domain.Plan;
 import com.carrefour.kata.domain.User;
+import com.carrefour.kata.domain.enumerations.PlanType;
 import com.carrefour.kata.repository.AuthorityRepository;
+import com.carrefour.kata.repository.PlanRepository;
 import com.carrefour.kata.repository.UserRepository;
 import com.carrefour.kata.security.AuthoritiesConstants;
 import com.carrefour.kata.security.SecurityUtils;
 import com.carrefour.kata.service.dto.UserDTO;
 import com.carrefour.kata.web.rest.errors.AccountPendingActivationException;
 import com.carrefour.kata.web.rest.errors.EmailAlreadyUsedException;
+import com.carrefour.kata.web.rest.errors.EntityNotFoundException;
 import com.carrefour.kata.web.rest.errors.IdentityProviderConflictException;
 import com.carrefour.kata.web.rest.errors.UsernameAlreadyUsedException;
 import com.carrefour.kata.web.rest.vm.ManagedUserVM;
@@ -36,7 +40,9 @@ public class UserService {
     private final UserRepository userRepository;
     private final AuthorityRepository authorityRepository;
     private final KeycloakUserService keycloakUserService;
+    private final PlanRepository planRepository;
     private final PlanService planService;
+    private final SubscriptionService subscriptionService;
     private final StringRedisTemplate stringRedisTemplate;
     private final CacheManager cacheManager;
 
@@ -47,14 +53,18 @@ public class UserService {
         AuthorityRepository authorityRepository,
         UserRepository userRepository,
         KeycloakUserService keycloakUserService,
+        PlanRepository planRepository,
         PlanService planService,
+        SubscriptionService subscriptionService,
         StringRedisTemplate stringRedisTemplate,
         CacheManager cacheManager
     ) {
         this.authorityRepository = authorityRepository;
         this.userRepository = userRepository;
         this.keycloakUserService = keycloakUserService;
+        this.planRepository = planRepository;
         this.planService = planService;
+        this.subscriptionService = subscriptionService;
         this.stringRedisTemplate = stringRedisTemplate;
         this.cacheManager = cacheManager;
     }
@@ -72,7 +82,7 @@ public class UserService {
                 throw new EmailAlreadyUsedException();
             });
 
-        planService.findOne(managedUserVM.getPlanCode()); // If the plan does not exist then throw EntityNotFountException.
+        planService.findOne(managedUserVM.getPlanCode()); // If the plan does not exist then throw EntityNotFoundException.
 
         try {
             // Attempt Keycloak Creation
@@ -117,8 +127,15 @@ public class UserService {
             throw new IllegalArgumentException("AuthenticationToken is not OAuth2 or JWT!");
         }
 
-        if (attributes.get("pla_code") != null) {
-            String planCode = attributes.get("plan_code").toString();
+        String planCode = null;
+        if (attributes.get("plan_code") != null) {
+            planCode = attributes.get("plan_code").toString();
+        } else {
+            // should never happen.
+            planCode = planRepository
+                .findFirstByType(PlanType.MONTHLY)
+                .map(Plan::getCode)
+                .orElseThrow(() -> new EntityNotFoundException("Plan", "MONTHLY"));
         }
 
         User user = getUser(attributes);
@@ -135,7 +152,11 @@ public class UserService {
                 .collect(Collectors.toSet())
         );
 
-        return new UserDTO(syncUserWithIdP(attributes, user));
+        User syncedUser = syncUserWithIdP(attributes, user);
+
+        subscriptionService.createInitialSubscription(syncedUser, planCode);
+
+        return new UserDTO(syncedUser);
     }
 
     @Transactional(readOnly = true)
@@ -209,9 +230,6 @@ public class UserService {
         }
         if (details.get("email") != null) {
             user.setEmail(((String) details.get("email")).toLowerCase());
-        } else if (sub.contains("|") && (username != null && username.contains("@"))) {
-            // special handling for Auth0
-            user.setEmail(username);
         } else {
             user.setEmail(sub);
         }
@@ -222,7 +240,7 @@ public class UserService {
     }
 
     private User syncUserWithIdP(Map<String, Object> details, User user) {
-        // save roles in to sync user roles/groups between IdP and local database
+        // save roles in to sync user roles between IdP and local database
         Collection<String> dbAuthorities = getAuthorities();
         Collection<String> userAuthorities = user.getAuthorities().stream().map(Authority::getName).toList();
         for (String authority : userAuthorities) {
@@ -266,13 +284,14 @@ public class UserService {
                 userRepository.save(dbUser);
                 this.clearUserCaches(dbUser);
             }
+            return dbUser;
         } else {
             LOG.debug("Saving user '{}' in local database", user.getLogin());
-            userRepository.save(user);
-            this.clearUserCaches(user);
-            this.clearUnverifiedUser(user.getId());
+            User savedUser = userRepository.save(user);
+            this.clearUserCaches(savedUser);
+            this.clearUnverifiedUser(savedUser.getId());
+            return savedUser;
         }
-        return user;
     }
 
     private void clearUserCaches(User user) {

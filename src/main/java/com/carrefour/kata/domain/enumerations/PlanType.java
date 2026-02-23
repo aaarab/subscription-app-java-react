@@ -1,4 +1,4 @@
-package com.carrefour.kata.domain;
+package com.carrefour.kata.domain.enumerations;
 
 public enum PlanType {
     MONTHLY,

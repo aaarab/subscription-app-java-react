@@ -8,30 +8,51 @@
 // commands please read more here:
 // https://on.cypress.io/custom-commands
 // ***********************************************
-//
-//
-// -- This is a parent command --
-// Cypress.Commands.add('login', (email, password) => { ... })
-//
-//
-// -- This is a child command --
-// Cypress.Commands.add('drag', { prevSubject: 'element'}, (subject, options) => { ... })
-//
-//
-// -- This is a dual command --
-// Cypress.Commands.add('dismiss', { prevSubject: 'optional'}, (subject, options) => { ... })
-//
-//
-// -- This will overwrite an existing command --
-// Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
-//
-// declare global {
-//   namespace Cypress {
-//     interface Chainable {
-//       login(email: string, password: string): Chainable<void>
-//       drag(subject: string, options?: Partial<TypeOptions>): Chainable<Element>
-//       dismiss(subject: string, options?: Partial<TypeOptions>): Chainable<Element>
-//       visit(originalFn: CommandOriginalFn, url: string, options: Partial<VisitOptions>): Chainable<Element>
-//     }
-//   }
-// }
+
+const entityItemsSelector = '[data-cy="entityItems"]';
+
+Cypress.Commands.add("login", (username: string, password: string) => {
+    cy.session(
+        [username, password],
+        () => {
+            cy.getOauth2Data();
+            cy.get("@oauth2Data").then((oauth2Data) => {
+                cy.oauthLogin(oauth2Data, username, password);
+            });
+        },
+        {
+            validate() {
+                cy.authenticatedRequest({ url: "/api/account" }).its("status").should("eq", 200);
+            },
+        },
+    );
+});
+
+Cypress.Commands.add("clickOnEntityMenuItem", (entityName: string) => {
+    cy.get(entityItemsSelector).click();
+    return cy.get(entityName).click({ force: true });
+});
+
+Cypress.Commands.add("authenticatedRequest", (data) => {
+    return cy.getCookie("XSRF-TOKEN").then((csrfCookie) => {
+        return cy.request({
+            ...data,
+            headers: {
+                ...data.headers,
+                "X-XSRF-TOKEN": csrfCookie?.value,
+            },
+        });
+    });
+});
+
+declare global {
+    namespace Cypress {
+        interface Chainable {
+            login(email: string, password: string): Chainable<void>;
+            clickOnEntityMenuItem(entityName: string): Cypress.Chainable;
+            authenticatedRequest(data): Cypress.Chainable;
+        }
+    }
+}
+
+export {};

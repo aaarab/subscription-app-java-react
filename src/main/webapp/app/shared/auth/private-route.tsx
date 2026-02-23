@@ -12,7 +12,6 @@ interface IOwnProps extends PathRouteProps {
 
 export const PrivateRoute = ({ children, hasAnyAuthorities = [], ...rest }: IOwnProps) => {
     const { isAuthenticated, account, loading } = useAuth();
-    const isAuthorized = hasAnyAuthority(account.authorities, hasAnyAuthorities);
     const pageLocation = useLocation();
 
     if (!children) {
@@ -26,6 +25,8 @@ export const PrivateRoute = ({ children, hasAnyAuthorities = [], ...rest }: IOwn
             </div>
         );
     }
+
+    const isAuthorized = hasAnyAuthority(account?.authorities, hasAnyAuthorities);
 
     if (isAuthenticated) {
         if (isAuthorized) {

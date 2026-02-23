@@ -54,6 +54,14 @@ public class ExceptionTranslator extends ResponseEntityExceptionHandler {
     }
 
     @ExceptionHandler
+    public ProblemDetail handleIllegalArgumentException(IllegalArgumentException ex, NativeWebRequest request) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+        problemDetail.setType(URI.create(problemBaseUrl + "/illegal-argument"));
+        problemDetail.setTitle("Illegal Argument");
+        return problemDetail;
+    }
+
+    @ExceptionHandler
     public ResponseEntity<ProblemDetail> handleAccountPendingActivationException(
         AccountPendingActivationException ex,
         NativeWebRequest request
