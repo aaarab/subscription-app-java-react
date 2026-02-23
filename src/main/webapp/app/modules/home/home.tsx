@@ -1,29 +1,24 @@
-import React, { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import React from "react";
 import { useAuth } from "app/shared/auth/auth-context";
-import { getLoginUrl } from "app/shared/util/url-utils";
-import { useLocation } from "react-router-dom";
 
 export const Home = () => {
-    const { account, isAuthenticated } = useAuth();
-    const navigate = useNavigate();
-    const pageLocation = useLocation();
+    const { account, isAuthenticated, loading } = useAuth();
 
-    useEffect(() => {
-        if (!isAuthenticated) {
-            navigate(getLoginUrl(), { state: { from: pageLocation } });
-        }
-    }, [isAuthenticated, navigate]);
-
-    if (!isAuthenticated) {
-        return null;
+    if (loading) {
+        return <div className="">Loading...</div>;
     }
 
     return (
         <div className="flex justify-content-center align-items-center min-h-screen">
             <div className="surface-card p-5 shadow-2 border-round text-center">
-                <h1 className="text-900 font-bold text-5xl mb-3">Welcome Home!</h1>
-                <p className="text-600 text-xl">Hello, {account.login}. You are successfully authenticated.</p>
+                <h1 className="text-900 font-bold text-5xl mb-3">
+                    Welcome {isAuthenticated ? "Home" : "to Carrefour Kata"}!
+                </h1>
+                {isAuthenticated && account ? (
+                    <p className="text-600 text-xl">Hello, {account.login}. You are successfully authenticated.</p>
+                ) : (
+                    <p className="text-600 text-xl">Please sign in to continue.</p>
+                )}
             </div>
         </div>
     );

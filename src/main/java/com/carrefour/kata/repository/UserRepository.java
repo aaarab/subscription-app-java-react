@@ -22,6 +22,5 @@ public interface UserRepository extends JpaRepository<User, String> {
     @Cacheable(cacheNames = USERS_BY_EMAIL_CACHE)
     Optional<User> findOneByEmailIgnoreCase(String email);
 
-    @Cacheable(cacheNames = "usersByLoginSimple")
     Optional<User> findOneByLogin(String login);
 }

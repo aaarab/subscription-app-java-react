@@ -47,9 +47,10 @@ public class CacheConfiguration {
             createCache(cm, Plan.class.getName());
             createCache(cm, Plan.class.getName() + ".features");
             createCache(cm, "plans");
+
             createCache(cm, UserRepository.USERS_BY_LOGIN_CACHE);
             createCache(cm, UserRepository.USERS_BY_EMAIL_CACHE);
-            createCache(cm, "usersByLoginSimple");
+            //            createCache(cm, "usersByLoginSimple");
             createCache(cm, User.class.getName());
             createCache(cm, Authority.class.getName());
             createCache(cm, User.class.getName() + ".authorities");

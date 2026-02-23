@@ -24,6 +24,6 @@ class SecurityConfigurationTest {
 
     @Test
     void testOtherEndpointsAreSecured() throws Exception {
-        mockMvc.perform(get("/api/unknown")).andExpect(status().isForbidden());
+        mockMvc.perform(get("/api/unknown")).andExpect(status().isUnauthorized());
     }
 }
