@@ -1,28 +1,61 @@
 name: kata
 services:
-#  app:
-#    image: app
-#    environment:
-#      - "SPRING_PROFILES_ACTIVE=${APP_PROFILE:-dev}"
-#      - "SPRING_DATASOURCE_URL=${DB_URL:-jdbc:postgresql://postgresql:5432/app_db}"
-#      - "SPRING_DATASOURCE_USERNAME=${DB_USER:-app_user}"
-#      - "SPRING_DATASOURCE_PASSWORD=${DB_PASSWORD:-secret}"
-#      - "MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE=health"
-#    ports:
-#      - 127.0.0.1:8080:8080
-#    healthcheck:
-#      test: ["CMD", "curl", "-f", "http://localhost:8080/management/health"]
-#      interval: 5s
-#      timeout: 5s
-#      retries: 40
-#    depends_on:
-#      postgresql:
-#        condition: service_healthy
+  app:
+    build:
+      context: ../../../
+      dockerfile: src/main/docker/Dockerfile
+    environment:
+      - "SPRING_PROFILES_ACTIVE=${APP_PROFILE:-dev}"
+      - "SPRING_DATASOURCE_URL=${DB_URL:-jdbc:postgresql://postgresql:5432/app_db}"
+      - "SPRING_DATASOURCE_USERNAME=${DB_USER:-app_user}"
+      - "SPRING_DATASOURCE_PASSWORD=${DB_PASSWORD:-secret}"
+      - "MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE=health"
+      - "SPRING_DATA_REDIS_HOST=redis"
+      - "KEYCLOAK_SERVER_URL=http://host.docker.internal:9080"
+      - "KEYCLOAK_ADMIN_CLIENT_ID=kata-service-account"
+      - "KEYCLOAK_ADMIN_CLIENT_SECRET=STATIC_ADMIN_SERVICE_SECRET"
+      - "SPRING_SECURITY_OAUTH2_CLIENT_PROVIDER_OIDC_ISSUER_URI=http://host.docker.internal:9080/realms/kata"
+      - "SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI=http://host.docker.internal:9080/realms/kata"
+    ports:
+      - 8080:8080
+    healthcheck:
+      # Using wget as it is available in alpine images by default
+      test: ["CMD", "wget", "-q", "-O", "-", "http://localhost:8080/management/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 40
+    depends_on:
+      postgresql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      keycloak:
+        condition: service_started
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # Wait for Keycloak to be fully ready and reachable via the internal host alias before starting the app
+    entrypoint: ["/bin/sh", "-c", "echo 'Waiting for Keycloak...'; while ! wget -q -O - http://host.docker.internal:9080/realms/kata/.well-known/openid-configuration > /dev/null; do sleep 5; done; echo 'Keycloak is ready!'; java -jar app.jar"]
 
   postgresql:
     extends:
       file: ./postgresql.yml
       service: postgresql
 
+  redis:
+    extends:
+      file: ./redis.yml
+      service: redis
+
+  keycloak:
+    extends:
+      file: ./keycloak.yml
+      service: keycloak
+
+  keycloak-db:
+    extends:
+      file: ./keycloak.yml
+      service: keycloak-db
+
 volumes:
   app_pg_data:
+  keycloak_data:

@@ -37,4 +37,8 @@ If you are developing a production application, we recommend updating the config
 2 to run a single test:
 `CYPRESS_BASE_URL=http://localhost:4200 npx cypress run --spec "cypress/e2e/sanity.cy.ts"`
 
+## TO Run the application
+`docker-compose --env-file dev.env  -f src/main/docker/app.yml up -d`
 
+## TO stop the containers and remove all volumes.
+`docker-compose --env-file dev.env  -f src/main/docker/app.yml down -v`

@@ -37,11 +37,13 @@ services:
       - KC_HTTPS_PORT=9443
       - KC_HEALTH_ENABLED=true
       - KC_HTTP_MANAGEMENT_PORT=9990
+      - KC_HOSTNAME=host.docker.internal
+      - KC_HOSTNAME_STRICT=false
     ports:
-      - 127.0.0.1:9080:9080
-      - 127.0.0.1:9443:9443
+      - 9080:9080
+      - 9443:9443
     healthcheck:
-      test: 'bash /opt/keycloak/health-check.sh'
+      test: ["CMD", "curl", "-f", "http://localhost:9080/realms/kata/.well-known/openid-configuration"]
       interval: 5s
       timeout: 5s
       retries: 50

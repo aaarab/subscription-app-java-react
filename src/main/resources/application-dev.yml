@@ -56,6 +56,7 @@ application:
   problem-base-url: https://www.devoteam.tech/problem
   redis:
     registration-ttl: PT12H
+  frontend-url: http://localhost:8080/
 
 cache:
   ehcache:
