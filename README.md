@@ -2,6 +2,10 @@
 
 ### 🚨 MVP
 
+#### Important.
+
+> As a user, I must register for the first time to use the application.
+
 #### User Story
 
 > As a customer, I can subscribe to a service with automatic renewal.\
@@ -28,7 +32,25 @@ Note: This will impact Vite dev & build performances.
 
 If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-## To create liquibase changle log
+## Local Development
+
+1. **Start Infrastructure (PostgreSQL, Keycloak, Redis)**
+   Use Docker Compose to start the required services without the application container.
+   ```bash
+   docker compose --env-file dev.env -f src/main/docker/app.yml up -d postgresql keycloak redis
+   ```
+
+2. **Start Backend**
+   ```bash
+   mvn spring-boot:run
+   ```
+
+3. **Start Frontend**
+   ```bash
+   npm run dev
+   ```
+
+## To create liquibase change log
 1 `mvn compile`
 2 `mvn compile liquibase:diff -DdiffName=create-example-table`
 3 `mvn liquibase:update`
@@ -47,8 +69,10 @@ If you are developing a production application, we recommend updating the config
 2 to run a single test:
 `CYPRESS_BASE_URL=http://localhost:4200 npx cypress run --spec "cypress/e2e/sanity.cy.ts"`
 
+
 ## TO Run the application
-`docker-compose --env-file dev.env  -f src/main/docker/app.yml up -d`
+`docker compose --env-file dev.env  -f src/main/docker/app.yml up -d`
+`docker compose --env-file dev.env  -f src/main/docker/app.yml up -d --build`
 
 ## TO stop the containers and remove all volumes.
-`docker-compose --env-file dev.env  -f src/main/docker/app.yml down -v`
+`docker compose --env-file dev.env  -f src/main/docker/app.yml down -v`
