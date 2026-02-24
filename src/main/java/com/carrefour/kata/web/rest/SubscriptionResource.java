@@ -53,7 +53,7 @@ public class SubscriptionResource {
     public ResponseEntity<SubscriptionDTO> createSubscription(@Valid @RequestBody SubscriptionDTO subscriptionDTO)
         throws URISyntaxException {
         log.debug("REST request to save Subscription : {}", subscriptionDTO);
-        if (subscriptionDTO.getId() != null) {
+        if (subscriptionDTO.id() != null) {
             throw new IllegalArgumentException("A new subscription cannot already have an ID");
         }
         String login = SecurityUtils.getCurrentUserLogin().orElseThrow(() ->
@@ -61,7 +61,7 @@ public class SubscriptionResource {
         );
         SubscriptionDTO result = subscriptionService.createSubscription(subscriptionDTO, login);
 
-        return ResponseEntity.created(new URI("/api/subscriptions/" + result.getId())).body(result);
+        return ResponseEntity.created(new URI("/api/subscriptions/" + result.id())).body(result);
     }
 
     @GetMapping("/subscriptions")

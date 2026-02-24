@@ -75,12 +75,8 @@ class SubscriptionResourceTest {
 
     @Test
     void createSubscription_shouldCreateSubscription() throws Exception {
-        SubscriptionDTO subscriptionDTO = new SubscriptionDTO();
-        subscriptionDTO.setPlanCode("MONTHLY");
-
-        SubscriptionDTO resultDTO = new SubscriptionDTO();
-        resultDTO.setId(1L);
-        resultDTO.setPlanCode("MONTHLY");
+        SubscriptionDTO subscriptionDTO = new SubscriptionDTO(null, null, null, null, null, null, "MONTHLY", null);
+        SubscriptionDTO resultDTO = new SubscriptionDTO(1L, null, null, null, null, null, "MONTHLY", null);
 
         when(subscriptionService.createSubscription(any(SubscriptionDTO.class), anyString())).thenReturn(resultDTO);
 
@@ -97,9 +93,7 @@ class SubscriptionResourceTest {
 
     @Test
     void createSubscription_shouldFail_whenIdIsPresent() throws Exception {
-        SubscriptionDTO subscriptionDTO = new SubscriptionDTO();
-        subscriptionDTO.setId(1L);
-        subscriptionDTO.setPlanCode("MONTHLY");
+        SubscriptionDTO subscriptionDTO = new SubscriptionDTO(1L, null, null, null, null, null, "MONTHLY", null);
 
         restSubscriptionMockMvc
             .perform(
@@ -114,8 +108,7 @@ class SubscriptionResourceTest {
     void getAllSubscriptions_shouldReturnList() throws Exception {
         Subscription subscription = new Subscription();
         subscription.setId(1L);
-        SubscriptionDTO subscriptionDTO = new SubscriptionDTO();
-        subscriptionDTO.setId(1L);
+        SubscriptionDTO subscriptionDTO = new SubscriptionDTO(1L, null, null, null, null, null, "MONTHLY", null);
 
         when(subscriptionRepository.findAll(any(Pageable.class))).thenReturn(
             new PageImpl<>(Collections.singletonList(subscription))
