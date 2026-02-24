@@ -8,15 +8,11 @@ class SubscriptionDTOTest {
 
     @Test
     void dtoEqualsVerifier() throws Exception {
-        SubscriptionDTO subscriptionDTO1 = new SubscriptionDTO();
-        subscriptionDTO1.setId(1L);
-        SubscriptionDTO subscriptionDTO2 = new SubscriptionDTO();
+        SubscriptionDTO subscriptionDTO1 = new SubscriptionDTO(1L, null, null, null, null, null, "PLAN", null);
+        SubscriptionDTO subscriptionDTO2 = new SubscriptionDTO(2L, null, null, null, null, null, "PLAN", null);
         assertThat(subscriptionDTO1).isNotEqualTo(subscriptionDTO2);
-        subscriptionDTO2.setId(subscriptionDTO1.getId());
-        assertThat(subscriptionDTO1).isEqualTo(subscriptionDTO2);
-        subscriptionDTO2.setId(2L);
-        assertThat(subscriptionDTO1).isNotEqualTo(subscriptionDTO2);
-        subscriptionDTO1.setId(null);
-        assertThat(subscriptionDTO1).isNotEqualTo(subscriptionDTO2);
+
+        SubscriptionDTO subscriptionDTO3 = new SubscriptionDTO(1L, null, null, null, null, null, "PLAN", null);
+        assertThat(subscriptionDTO1).isEqualTo(subscriptionDTO3);
     }
 }

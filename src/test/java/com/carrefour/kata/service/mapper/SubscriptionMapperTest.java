@@ -11,6 +11,7 @@ import java.time.Instant;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mapstruct.factory.Mappers;
 
 class SubscriptionMapperTest {
 
@@ -18,7 +19,7 @@ class SubscriptionMapperTest {
 
     @BeforeEach
     public void setUp() {
-        subscriptionMapper = new SubscriptionMapper();
+        subscriptionMapper = Mappers.getMapper(SubscriptionMapper.class);
     }
 
     @Test
@@ -41,54 +42,44 @@ class SubscriptionMapperTest {
 
         SubscriptionDTO dto = subscriptionMapper.toDto(subscription);
 
-        assertThat(dto.getId()).isEqualTo(subscription.getId());
-        assertThat(dto.getStartDate()).isEqualTo(subscription.getStartDate());
-        assertThat(dto.getEndDate()).isEqualTo(subscription.getEndDate());
-        assertThat(dto.getStatus()).isEqualTo(subscription.getStatus());
-        assertThat(dto.getUserId()).isEqualTo(user.getId());
-        assertThat(dto.getUserLogin()).isEqualTo(user.getLogin());
-        assertThat(dto.getPlanCode()).isEqualTo(plan.getCode());
-        assertThat(dto.getPlanName()).isEqualTo(plan.getName());
+        assertThat(dto.id()).isEqualTo(subscription.getId());
+        assertThat(dto.startDate()).isEqualTo(subscription.getStartDate());
+        assertThat(dto.endDate()).isEqualTo(subscription.getEndDate());
+        assertThat(dto.status()).isEqualTo(subscription.getStatus());
+        assertThat(dto.userId()).isEqualTo(user.getId());
+        assertThat(dto.userLogin()).isEqualTo(user.getLogin());
+        assertThat(dto.planCode()).isEqualTo(plan.getCode());
+        assertThat(dto.planName()).isEqualTo(plan.getName());
     }
 
     @Test
     void shouldMapDtoToEntity() {
-        SubscriptionDTO dto = new SubscriptionDTO();
-        dto.setId(1L);
-        dto.setStartDate(Instant.now());
-        dto.setEndDate(Instant.now().plusSeconds(3600));
-        dto.setStatus(SubscriptionStatus.PENDING);
-        dto.setUserId("user1");
-        dto.setPlanCode("PLAN1");
+        Instant now = Instant.now();
+        Instant later = now.plusSeconds(3600);
+        SubscriptionDTO dto = new SubscriptionDTO(
+            1L,
+            now,
+            later,
+            SubscriptionStatus.PENDING,
+            "user1",
+            null,
+            "PLAN1",
+            null
+        );
 
         Subscription subscription = subscriptionMapper.toEntity(dto);
 
-        assertThat(subscription.getId()).isEqualTo(dto.getId());
-        assertThat(subscription.getStartDate()).isEqualTo(dto.getStartDate());
-        assertThat(subscription.getEndDate()).isEqualTo(dto.getEndDate());
-        assertThat(subscription.getStatus()).isEqualTo(dto.getStatus());
-        assertThat(subscription.getUser().getId()).isEqualTo(dto.getUserId());
-        assertThat(subscription.getPlan().getCode()).isEqualTo(dto.getPlanCode());
-    }
-
-    @Test
-    void shouldMapEntityListToDtoList() {
-        Subscription s1 = new Subscription();
-        s1.setId(1L);
-        Subscription s2 = new Subscription();
-        s2.setId(2L);
-
-        List<SubscriptionDTO> dtos = subscriptionMapper.toDto(List.of(s1, s2));
-
-        assertThat(dtos).hasSize(2);
-        assertThat(dtos.get(0).getId()).isEqualTo(1L);
-        assertThat(dtos.get(1).getId()).isEqualTo(2L);
+        assertThat(subscription.getId()).isEqualTo(dto.id());
+        assertThat(subscription.getStartDate()).isEqualTo(dto.startDate());
+        assertThat(subscription.getEndDate()).isEqualTo(dto.endDate());
+        assertThat(subscription.getStatus()).isEqualTo(dto.status());
+        assertThat(subscription.getUser().getId()).isEqualTo(dto.userId());
+        assertThat(subscription.getPlan().getCode()).isEqualTo(dto.planCode());
     }
 
     @Test
     void shouldReturnNullForNullInput() {
         assertThat(subscriptionMapper.toDto((Subscription) null)).isNull();
         assertThat(subscriptionMapper.toEntity((SubscriptionDTO) null)).isNull();
-        assertThat(subscriptionMapper.toDto((List<Subscription>) null)).isNull();
     }
 }

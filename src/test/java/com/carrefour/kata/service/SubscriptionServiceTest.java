@@ -190,8 +190,7 @@ class SubscriptionServiceTest {
         canceledSubscription.setStartDate(now.minus(15, ChronoUnit.DAYS));
         canceledSubscription.setEndDate(now.plus(15, ChronoUnit.DAYS));
 
-        SubscriptionDTO subscriptionDTO = new SubscriptionDTO();
-        subscriptionDTO.setPlanCode("MONTHLY");
+        SubscriptionDTO subscriptionDTO = new SubscriptionDTO(null, null, null, null, null, null, "MONTHLY", null);
 
         when(userRepository.findOneByLogin("user1")).thenReturn(Optional.of(user));
         when(subscriptionRepository.existsByUserAndStatus(user, SubscriptionStatus.ACTIVE)).thenReturn(false);
@@ -203,7 +202,9 @@ class SubscriptionServiceTest {
 
         // Mock save to return something to avoid NPE in mapper
         when(subscriptionRepository.save(any(Subscription.class))).thenAnswer(i -> i.getArguments()[0]);
-        when(subscriptionMapper.toDto(any(Subscription.class))).thenReturn(new SubscriptionDTO());
+        when(subscriptionMapper.toDto(any(Subscription.class))).thenReturn(
+            new SubscriptionDTO(null, null, null, null, null, null, "MONTHLY", null)
+        );
 
         subscriptionService.createSubscription(subscriptionDTO, "user1");
 

@@ -74,8 +74,8 @@ public class SubscriptionService {
         }
 
         Plan plan = planRepository
-            .findById(subscriptionDTO.getPlanCode())
-            .orElseThrow(() -> new EntityNotFoundException("Plan", subscriptionDTO.getPlanCode()));
+            .findById(subscriptionDTO.planCode())
+            .orElseThrow(() -> new EntityNotFoundException("Plan", subscriptionDTO.planCode()));
 
         BigDecimal price = plan.getPrice();
         String description = "Subscription to " + plan.getName();
