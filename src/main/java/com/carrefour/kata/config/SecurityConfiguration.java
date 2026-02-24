@@ -5,6 +5,7 @@ import static org.springframework.security.oauth2.core.oidc.StandardClaimNames.P
 
 import com.carrefour.kata.web.filter.SpaWebFilter;
 import java.util.*;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.convert.converter.Converter;
@@ -29,6 +30,9 @@ import org.springframework.security.web.context.SecurityContextRepository;
 @Configuration
 @EnableMethodSecurity
 public class SecurityConfiguration {
+
+    @Value("${application.frontend-url:/}")
+    private String frontendUrl;
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -66,7 +70,7 @@ public class SecurityConfiguration {
                 oauth2
                     .securityContextRepository(securityContextRepository())
                     .userInfoEndpoint(userInfo -> userInfo.oidcUserService(this.oidcUserService()))
-                    .defaultSuccessUrl("http://localhost:5173/", true)
+                    .defaultSuccessUrl(frontendUrl, true)
             )
             .oauth2Client(withDefaults());
 

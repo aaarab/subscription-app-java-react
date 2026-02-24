@@ -1,12 +1,3 @@
 #!/bin/bash
-exec 3<>/dev/tcp/localhost/9990
-
-echo -e "GET /health/ready HTTP/1.1\nhost: localhost:9990\n" >&3
-
-timeout --preserve-status 1 cat <&3 | grep -m 1 status | grep -m 1 UP
-ERROR=$?
-
-exec 3<&-
-exec 3>&-
-
-exit $ERROR
+# Check if the specific realm OIDC configuration is reachable
+curl -f http://localhost:9080/realms/kata/.well-known/openid-configuration || exit 1

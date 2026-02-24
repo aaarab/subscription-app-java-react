@@ -1,0 +1,11 @@
+node_modules
+target
+dist
+.git
+.idea
+.vscode
+*.log
+.DS_Store
+src/test/javascript/cypress
+!src/main/docker
+!.mvn/wrapper/maven-wrapper.jar
