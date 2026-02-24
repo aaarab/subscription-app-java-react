@@ -1,4 +1,4 @@
-import React, { createContext, useContext, type ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import { ConfirmDialog, confirmDialog, type ConfirmDialogProps } from "primereact/confirmdialog";
 
 interface ConfirmationContextType {

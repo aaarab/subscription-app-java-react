@@ -1,4 +1,3 @@
-import React from "react";
 import type { IPlan } from "app/entities/plan/plan.model";
 import { PlanList } from "app/entities/plan/list/plan-list";
 import { createSearchParams, useNavigate } from "react-router-dom";

@@ -1,4 +1,3 @@
-import React from "react";
 import { Menubar } from "primereact/menubar";
 import { ProgressBar } from "primereact/progressbar"; // Alternative to LoadingBar
 import { Brand } from "./header-components";

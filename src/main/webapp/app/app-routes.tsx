@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import { Suspense } from "react";
 import { Route, Routes, Outlet } from "react-router-dom";
 
 import Home from "./modules/home/home";

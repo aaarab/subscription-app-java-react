@@ -1,4 +1,3 @@
-import React from "react";
 import { Outlet, Route, Routes, type RoutesProps } from "react-router-dom";
 import ErrorBoundary from "app/layouts/error/error-boundary";
 
