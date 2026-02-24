@@ -1,12 +1,11 @@
 package com.carrefour.kata.service.dto;
 
-import com.carrefour.kata.domain.PlanType;
+import com.carrefour.kata.domain.enumerations.PlanType;
 import jakarta.validation.constraints.NotNull;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Objects;
-import java.util.UUID;
 
 public class PlanDTO implements Serializable {
 

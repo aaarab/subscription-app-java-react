@@ -8,4 +8,6 @@
     <include file="config/liquibase/changelog/20260221144908_seed-plans-table.xml" relativeToChangelogFile="false" />
     <include file="config/liquibase/changelog/20260222004337_create-authorities-table.xml" relativeToChangelogFile="false" />
     <include file="config/liquibase/changelog/20260222011816_create-users-table.xml" relativeToChangelogFile="false" />
+    <include file="config/liquibase/changelog/20260223023835_create-subscriptions-table.xml" relativeToChangelogFile="false" />
+    <include file="config/liquibase/changelog/20260223024251_create-transactions-table.xml" relativeToChangelogFile="false" />
 </databaseChangeLog>

@@ -40,7 +40,7 @@ const AppRoutes = () => {
 
                         {/* Entities Routes with User Guard */}
                         <Route
-                            path=""
+                            path="/*"
                             element={
                                 <PrivateRoute hasAnyAuthorities={[AUTHORITIES.USER]}>
                                     <EntitiesRoutes />

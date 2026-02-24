@@ -4,3 +4,5 @@ export const AUTHORITIES = {
 };
 
 export const LOGIN_REGEX = /^[a-zA-Z0-9!$&*+=?^_`{|}~.-]+$/;
+
+export const ITEMS_PER_PAGE = 20;
