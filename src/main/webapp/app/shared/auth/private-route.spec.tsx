@@ -1,4 +1,3 @@
-import React from "react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
@@ -15,7 +14,7 @@ vi.mock("app/shared/auth/auth-context", () => ({
 }));
 
 describe("private-route component", () => {
-    const wrapper = (Elem: JSX.Element, authState) => {
+    const wrapper = (Elem: React.JSX.Element, authState: any) => {
         mockUseAuth.mockReturnValue(authState);
         return render(<MemoryRouter>{Elem}</MemoryRouter>);
     };
@@ -95,8 +94,8 @@ describe("private-route component", () => {
 
 describe("hasAnyAuthority", () => {
     it("Should return false when authorities is invalid", () => {
-        expect(hasAnyAuthority(undefined, undefined)).toEqual(false);
-        expect(hasAnyAuthority(null, [])).toEqual(false);
+        expect(hasAnyAuthority(undefined as any, undefined as any)).toEqual(false);
+        expect(hasAnyAuthority(null as any, [])).toEqual(false);
         expect(hasAnyAuthority([], [])).toEqual(false);
         expect(hasAnyAuthority([], [AUTHORITIES.USER])).toEqual(false);
     });

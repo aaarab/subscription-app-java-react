@@ -1,4 +1,3 @@
-import React from "react";
 import ErrorBoundaryRoutes from "app/layouts/error/error-boundary-routes";
 import { Route } from "react-router-dom";
 import SubscriptionList from "./subscription/list/subscription-list";

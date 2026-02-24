@@ -1,4 +1,4 @@
-import React, { useLayoutEffect } from "react";
+import { useLayoutEffect } from "react";
 import { useAuth } from "app/shared/auth/auth-context";
 
 export const Logout = () => {

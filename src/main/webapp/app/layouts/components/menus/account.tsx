@@ -1,4 +1,3 @@
-import React from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Button } from "primereact/button";
 import { getLoginUrl } from "app/shared/util/url-utils";

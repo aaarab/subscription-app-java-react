@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useSearchParams, Link } from "react-router-dom";
@@ -36,7 +36,7 @@ const Register = () => {
         control,
         handleSubmit,
         setValue,
-        formState: { errors, touchedFields },
+        formState: { errors },
     } = useForm<RegisterForm>({
         resolver: zodResolver(registerSchema),
         mode: "onTouched",
@@ -265,7 +265,7 @@ const Register = () => {
                                 render={({ field }) => (
                                     <Checkbox
                                         inputId="agree"
-                                        checked={field.value}
+                                        checked={!!field.value}
                                         onChange={(e) => field.onChange(e.checked)}
                                         data-cy="agree"
                                         className="glass-checkbox"

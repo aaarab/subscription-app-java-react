@@ -21,10 +21,7 @@ export const registerSchema = z.object({
 
     planCode: z.string().min(1, "Plan is required"),
 
-    agree: z.literal(true, {
-        invalid_type_error: "You must accept the terms",
-        message: "You must accept the terms",
-    }),
+    agree: z.boolean().refine((val) => val === true, "You must accept the terms"),
 });
 
 export type RegisterForm = z.infer<typeof registerSchema>;

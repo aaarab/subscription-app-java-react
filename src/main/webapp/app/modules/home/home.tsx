@@ -1,4 +1,3 @@
-import React from "react";
 import { useAuth } from "app/shared/auth/auth-context";
 
 export const Home = () => {

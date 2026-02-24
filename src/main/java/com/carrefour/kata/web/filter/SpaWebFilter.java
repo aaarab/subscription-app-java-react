@@ -21,6 +21,7 @@ public class SpaWebFilter extends OncePerRequestFilter {
             !path.startsWith("/api") &&
             !path.startsWith("/login") &&
             !path.startsWith("/oauth2") &&
+            !path.startsWith("/management") &&
             !path.contains(".") &&
             path.matches("/(.*)")
         ) {

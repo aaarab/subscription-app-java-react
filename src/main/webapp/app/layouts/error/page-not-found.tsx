@@ -1,4 +1,3 @@
-import React from "react";
 import { Message } from "primereact/message";
 
 const PageNotFound = () => {
